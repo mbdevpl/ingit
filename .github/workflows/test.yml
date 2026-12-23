@@ -21,8 +21,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --only-group publish
-      - run: uv run -m build
+      - run: uv sync --frozen --only-group publish
+      - run: uv run --no-sync -m build
   test-unittest:
     name: unittest
     runs-on: ${{ matrix.os }}
@@ -37,10 +37,10 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --group coverage
+      - run: uv sync --frozen --group coverage
       - run: git clone https://github.com/mbdevpl/argunparse ../argunparse
       - run: git clone https://github.com/mbdevpl/transpyle ../transpyle
       - run: git clone https://github.com/mbdevpl/typed-astunparse ../typed-astunparse
-      - run: uv run -m coverage run --branch --source . -m unittest -v
-      - run: uv run -m coverage report --show-missing
-      - run: uv run -m codecov --token ${{ secrets.CODECOV_TOKEN }}
+      - run: uv run --no-sync -m coverage run --branch --source . -m unittest -v
+      - run: uv run --no-sync -m coverage report --show-missing
+      - run: uv run --no-sync -m codecov --token ${{ secrets.CODECOV_TOKEN }}
